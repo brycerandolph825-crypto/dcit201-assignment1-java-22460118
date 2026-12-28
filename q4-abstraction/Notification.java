@@ -1,25 +1,38 @@
 //Agyeman Randolph Kwesi
 //22460118
 //question 4
-public class PayrollTest {
-    public static void main(String[] args) {
-        Employee[] staff = {
-                new Employee("Ama Mensah", "S001", 4000),
-                new HourlyEmployee("Kofi Boateng", "H002", 20, 170),
-                new CommissionEmployee("Esi Owusu", "C003", 2000, 15000, 0.05),
-                new Intern("Yaw Darko", "I004")
-        };
+public abstract class Notification {
+    private final String recipient;
+    private final String message;
 
-        for (Employee e : staff) {
-            System.out.println(e);
+    public Notification(String recipient, String message) {
+        this.recipient = recipient;
+        this.message = message;
+    }
+
+    public String getRecipient() {
+        return recipient;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public abstract String getChannel();
+
+    public abstract boolean isValidRecipient();
+
+    public abstract double getCost();
+
+    public final String send() {
+        if (!isValidRecipient()) {
+            return "FAILED: invalid " + getChannel() + " recipient " + recipient;
         }
-
-        System.out.println("Total payroll: GHS " + String.format("%.2f", Payroll.totalPayroll(staff)));
-        System.out.println("Bonus (10%): GHS " + String.format("%.2f", Payroll.calculateBonus(staff[0])));
-        System.out.println("Bonus (15%): GHS " + String.format("%.2f", Payroll.calculateBonus(staff[0], 15)));
-
-        for (Employee e : staff) {
-            System.out.println(Payroll.describe(e));
+        String preview = message;
+        if (message.length() > 30) {
+            preview = message.substring(0, 30) + "...";
         }
+        return getChannel() + " to " + recipient + ": " + preview + " (GHS " + String.format("%.2f", getCost()) + ")";
     }
 }
+

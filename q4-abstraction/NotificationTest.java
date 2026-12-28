@@ -4,6 +4,7 @@
 
 public class NotificationTest {
     public static void main(String[] args) {
+
         NotificationService service = new NotificationService();
 
         String longMessage = "A".repeat(200);
